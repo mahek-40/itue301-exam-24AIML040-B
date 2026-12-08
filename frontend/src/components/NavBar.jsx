@@ -1,0 +1,2 @@
+import {Link,useNavigate} from 'react-router-dom'; import {useAuth} from '../context/AuthContext';
+export default function NavBar(){const {user,logout}=useAuth(),nav=useNavigate();return <header className="nav"><Link className="brand" to={user?'/book':'/'}>✚ MediSlot</Link>{user&&<nav><Link to="/book">Book</Link><Link to="/my-appointments">My appointments</Link>{user.role==='doctor'&&<Link to="/doctor">Doctor panel</Link>}<button className="linkbtn" onClick={()=>{logout();nav('/')}}>Logout</button></nav>}</header>}
